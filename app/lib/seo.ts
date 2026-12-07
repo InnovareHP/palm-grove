@@ -68,10 +68,33 @@ export const organizationJsonLd = {
     postalCode: siteConfig.address.zip,
     addressCountry: "US",
   },
+  // Same point as the ContactUs map embed.
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 29.9182,
+    longitude: -81.3602,
+  },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.full)}`,
   areaServed: {
     "@type": "City",
     name: "St. Augustine, Florida",
   },
+  availableService: [
+    {
+      "@type": "MedicalTherapy",
+      name: "Inpatient Psychiatric Program",
+      url: `${siteUrl}/treatment-services/inpatient-psychiatric-program`,
+      description:
+        "Short-term inpatient psychiatric care for older adults: stabilization, medication management, and therapy in a safe, structured setting.",
+    },
+    {
+      "@type": "MedicalTherapy",
+      name: "Intensive Outpatient Program (IOP)",
+      url: `${siteUrl}/treatment-services/intensive-outpatient-program`,
+      description:
+        "Structured outpatient psychiatric treatment for older adults who continue living at home.",
+    },
+  ],
   contactPoint: [
     {
       "@type": "ContactPoint",
